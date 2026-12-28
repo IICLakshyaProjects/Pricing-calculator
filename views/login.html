@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a52">
+<meta name="author" content="UB Digital Studio">
+<title>IIC Lakshya – Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1C3D; --navy-deep:#0f2a52; --navy-dark:#1a3f72; --navy:#245697;
+  --gold:#D4A830; --gold-lt:#F5C842; --gold-pale:#FFF7E0; --mist:#F4F7FB;
+  --text2:#3B5080; --text3:#6B82A8;
+  --f-display:'Bricolage Grotesque','Manrope',system-ui,sans-serif;
+  --f-body:'Manrope',system-ui,-apple-system,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:var(--f-body);background:var(--navy-deep);color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.logo{display:block;aspect-ratio:1942/430;object-fit:cover;object-position:50% 46%;height:auto}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--navy-deep);display:grid;place-items:center;overflow:hidden;clip-path:inset(0 0 0 0);transition:clip-path .9s var(--ease)}
+#splash.out{clip-path:inset(0 0 100% 0)}
+#splash .target{position:absolute;width:min(140vmax,1600px);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ring{fill:none;stroke:rgba(255,255,255,.07);stroke-width:1;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s var(--ease) forwards}
+.ring.gold{stroke:var(--gold);stroke-width:2.5;stroke-linecap:round}
+.spl-core{position:relative;text-align:center;padding:0 24px}
+.spl-core .logo{width:min(360px,72vw);margin:0 auto;opacity:0;transform:translateY(14px);filter:blur(6px);animation:rise 1s .45s var(--ease) forwards}
+.spl-rule{width:0;height:2px;background:var(--gold);margin:22px auto 16px;animation:grow .9s 1s var(--ease) forwards}
+.spl-name{font-family:var(--f-display);font-weight:600;font-size:clamp(18px,2.4vw,24px);opacity:0;animation:fade .7s 1.2s forwards}
+.spl-tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:8px;opacity:0;animation:fade .7s 1.35s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes grow{to{width:72px}}
+@keyframes fade{to{opacity:1}}
+@keyframes up{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+
+/* Page */
+.page{min-height:100%;display:grid;grid-template-rows:1fr auto;position:relative;isolation:isolate;overflow:hidden}
+.page::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(110% 90% at 90% 0%,rgba(36,86,151,.85),transparent 60%),radial-gradient(70% 70% at 0% 100%,rgba(26,63,114,.95),transparent 70%)}
+.bg-rings{position:absolute;z-index:-1;pointer-events:none;width:min(1100px,150vw);aspect-ratio:1;right:-18%;top:50%;transform:translateY(-50%)}
+.bg-rings circle{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
+.bg-rings .arc{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-dasharray:560;stroke-dashoffset:560;animation:draw 1.6s .3s var(--ease) forwards}
+.main{display:grid;grid-template-columns:1.15fr minmax(340px,420px);gap:clamp(32px,6vw,96px);align-items:center;max-width:1180px;width:100%;margin:0 auto;padding:clamp(32px,6vw,80px) clamp(18px,4vw,40px)}
+.intro>*{animation:up .9s var(--ease) both}
+.intro .logo{width:min(300px,64vw);animation-delay:.05s}
+.eyebrow{margin-top:clamp(32px,5vw,56px);font-family:var(--f-mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lt);display:flex;align-items:center;gap:10px;animation-delay:.12s}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--gold)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,5.4vw,74px);line-height:1;letter-spacing:-.025em;margin:18px 0 20px;animation-delay:.18s}
+h1 em{font-style:normal;color:var(--gold-lt)}
+h1 mark{background:var(--gold);color:var(--ink);padding:0 .16em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lede{font-size:clamp(15px,1.5vw,18px);line-height:1.6;color:rgba(255,255,255,.66);max-width:52ch;animation-delay:.24s}
+.points{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;list-style:none;animation-delay:.3s}
+.points li{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);padding:7px 13px 7px 9px;border-radius:99px}
+.points li i{font-style:normal;font-size:15px;line-height:1}
+
+.card{position:relative;background:#fff;color:var(--ink);border-radius:24px;padding:36px 32px 30px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);overflow:hidden;animation:up 1s .2s var(--ease) both}
+.card::after{content:"";position:absolute;top:-2px;right:-2px;width:96px;height:96px;border-top:4px solid var(--gold);border-right:4px solid var(--gold);border-top-right-radius:96px;pointer-events:none}
+.card .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3)}
+.card h2{font-family:var(--f-display);font-weight:700;font-size:28px;letter-spacing:-.02em;margin:8px 0 8px}
+.card p{color:var(--text2);font-size:14px;line-height:1.55;margin-bottom:24px}
+button{width:100%;font:700 15px var(--f-body);border-radius:14px;padding:15px;cursor:pointer;border:0;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .3s var(--ease),background .25s,box-shadow .3s}
+button svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+#btn-login{background:var(--navy-deep);color:#fff;box-shadow:0 10px 24px -10px rgba(15,42,82,.7)}
+#btn-login:hover{background:var(--navy);transform:translateY(-1px)}
+#btn-login:hover svg{transform:translateX(4px)}
+button.alt{margin-top:10px;background:var(--mist);color:var(--navy-deep)}
+#btn-google{background:#fff;color:#1f1f1f;border:1.5px solid rgba(11,28,61,.16)}
+#btn-google:hover{border-color:var(--navy);background:#FAFBFD;transform:translateY(-1px)}
+#btn-google svg{width:18px;height:18px}
+button.alt:hover{background:#EDF1F7}
+.or{display:flex;align-items:center;gap:12px;margin:14px 0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3)}
+.or::before,.or::after{content:"";flex:1;height:1px;background:rgba(11,28,61,.1)}
+form.pane{display:flex;flex-direction:column}
+form.pane[hidden]{display:none}
+.or[hidden],#btn-google[hidden]{display:none}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fld>span{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;color:var(--text2)}
+.fld input{height:50px;border-radius:12px;border:1.5px solid rgba(11,28,61,.14);background:var(--mist);padding:0 14px;font:500 15px var(--f-body);color:var(--ink);transition:border-color .2s,background .2s,box-shadow .2s}
+.fld input:focus{outline:none;border-color:var(--navy);background:#fff;box-shadow:0 0 0 4px rgba(36,86,151,.12)}
+.fld input[aria-invalid="true"]{border-color:#c0392b}
+button.lnk{width:auto;display:inline;padding:0;background:none;border:0;border-radius:0;font:700 12.5px var(--f-body);color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+button.lnk:hover{color:var(--navy-deep);transform:none}
+.card p.swap{margin:16px 0 0;text-align:center;font-size:13px}
+#btn-signup,#btn-forgot{background:var(--navy-deep);color:#fff}
+#btn-signup:hover,#btn-forgot:hover{background:var(--navy)}
+button[disabled]{opacity:.6;cursor:wait}
+#msg{display:none;margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;line-height:1.5}
+#msg.info{display:block;background:#E8F0FA;color:#1a3f72}
+#msg.err{display:block;background:#fdecea;color:#a12622}
+.secure{display:flex;align-items:center;gap:8px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(11,28,61,.08);font-size:12px;color:var(--text3)}
+.secure svg{width:14px;height:14px;flex-shrink:0}
+
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1180px;width:100%;margin:0 auto;padding:20px clamp(18px,4vw,40px) calc(22px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.5)}
+.rwd{display:inline-flex;align-items:center;gap:12px;text-decoration:none;padding:8px 8px 8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.14);transition:border-color .3s,background .3s}
+.rwd:hover{border-color:var(--gold);background:rgba(212,168,48,.08)}
+.rwd .t{font-size:12px;line-height:1.3;color:rgba(255,255,255,.6)}
+.rwd .t{white-space:nowrap}
+.rwd .t b{display:inline;margin-left:1px;font-family:var(--f-display);font-weight:700;font-size:14px;color:#fff;letter-spacing:-.01em}
+.rwd .t b em{font-style:normal;color:#C6F135}
+.rwd i{width:40px;height:40px;border-radius:12px;background:#0E0E0C;box-shadow:inset 0 0 0 1px rgba(198,241,53,.3);display:grid;place-items:center;transition:transform .45s var(--ease),box-shadow .3s}
+.rwd i svg{width:27px;height:auto;display:block}
+.rwd:hover i{transform:translateY(-2px) scale(1.06);box-shadow:inset 0 0 0 1px rgba(198,241,53,.7),0 8px 22px -6px rgba(198,241,53,.45)}
+
+@media (max-width:860px){
+  .main{grid-template-columns:1fr;gap:36px}
+  .eyebrow{margin-top:28px}
+  .points{display:none}
+  .bg-rings{width:150vw;right:-95vw;top:0;transform:translateY(-30%)}
+  .card{padding:30px 24px 26px}
+  .foot{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important}}
+.rwd{gap:12px;padding:10px 18px 10px 18px}
+.rwd .ubds-tile{width:24px;height:24px;display:block;flex-shrink:0;border-radius:6px;box-shadow:0 4px 12px -4px rgba(0,0,0,.45);transition:transform .45s var(--ease)}
+.rwd:hover .ubds-tile{transform:translateY(-2px) scale(1.05)}
+.rwd .ubds-word{height:19px;width:auto;display:block;margin-left:-6px}
+.rwd:hover{border-color:#C6F135;background:rgba(198,241,53,.06)}
+</style>
+</head>
+<body>
+
+<div id="splash" aria-hidden="true">
+  <svg class="target" viewBox="0 0 1000 1000">
+    <circle class="ring" cx="500" cy="500" r="110" style="--len:692"/>
+    <circle class="ring" cx="500" cy="500" r="190" style="--len:1194;animation-delay:.08s"/>
+    <circle class="ring" cx="500" cy="500" r="280" style="--len:1760;animation-delay:.16s"/>
+    <circle class="ring" cx="500" cy="500" r="380" style="--len:2388;animation-delay:.24s"/>
+    <circle class="ring" cx="500" cy="500" r="490" style="--len:3079;animation-delay:.32s"/>
+    <path class="ring gold" d="M500 220 A280 280 0 0 1 780 500" style="--len:440;animation-delay:.5s"/>
+  </svg>
+  <div class="spl-core">
+    <img class="logo" src="logo.png" alt="">
+    <div class="spl-rule"></div>
+    <div class="spl-name">Pricing Calculator</div>
+    <div class="spl-tag">Course fee guide · 2026</div>
+  </div>
+</div>
+
+<div class="page">
+  <svg class="bg-rings" viewBox="0 0 1000 1000" aria-hidden="true">
+    <circle cx="500" cy="500" r="110"/><circle cx="500" cy="500" r="220"/><circle cx="500" cy="500" r="350"/><circle cx="500" cy="500" r="490"/>
+    <path class="arc" d="M500 150 A350 350 0 0 1 850 500"/>
+  </svg>
+  <main class="main">
+    <section class="intro">
+      <img class="logo" src="logo.png" alt="Lakshya">
+      <div class="eyebrow">IIC Lakshya · Pricing Calculator 2026</div>
+      <h1>India&rsquo;s <mark>No.&nbsp;1</mark> Commerce Institute</h1>
+      <p class="lede">Take the first step towards your dream career with IIC&nbsp;Lakshya.</p>
+      <ul class="points"><li><i>&#x1F4CA;</i>ACCA</li><li><i>&#x1F3C5;</i>CMA USA</li><li><i>&#x1F4DA;</i>CA</li><li><i>&#x2696;&#xFE0F;</i>CS</li><li><i>&#x1F3E6;</i>CPA</li><li><i>&#x1F4CB;</i>Dip IFRS</li><li><i>&#x1F393;</i>MBA + ACCA</li><li><i>🇬🇧</i>UK / Ireland</li></ul>
+    </section>
+    <section class="card" aria-labelledby="card-h">
+      <div class="k" id="card-k">Team access · @iiclakshya.com</div>
+      <h2 id="card-h">Sign in to continue</h2>
+      <p id="card-p">Sign in with your IIC Lakshya email and team password to open the pricing.</p>
+
+      <form id="f-signin" class="pane" novalidate>
+        <label class="fld"><span>Work email</span><input id="in-email" type="email" autocomplete="username" placeholder="name@iiclakshya.com" required></label>
+        <label class="fld"><span>Password</span><input id="in-pass" type="password" autocomplete="current-password" placeholder="Team password" required></label>
+        <button id="btn-login" type="submit">Sign in<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </form>
+
+      <div id="msg" role="status"></div>
+      <div class="secure"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>Restricted access. Your sign-in is checked on every visit.</div>
+    </section>
+  </main>
+  <footer class="foot">
+    <span>&copy; 2026 IIC Lakshya &middot; All rights reserved &middot; Unauthorised copying prohibited</span>
+  </footer>
+</div>
+
+<!-- Hidden form so Netlify Forms can email you whenever someone signs up -->
+<form hidden method='POST' name='suggest-edit'><input type='hidden' name='form-name' value='suggest-edit' />
+  <input name="bot-field"><input name="name"><input type="email" name="email"><input name="course"><input name="type"><textarea name="details"></textarea><input name="page"><input name="time">
+</form>
+<form hidden method='POST' name='new-signup'><input type='hidden' name='form-name' value='new-signup' />
+  <input type="email" name="email"><input name="name"><input name="status"><input name="time">
+</form>
+
+<script>
+(function(){
+  var s = document.getElementById('splash');
+  if(s){ var hide = function(){ s.classList.add('out'); setTimeout(function(){ s.remove(); }, 1000); }; s.addEventListener('click', hide); setTimeout(hide, 2300); }
+  var msg = document.getElementById('msg'), btn = document.getElementById('btn-login');
+  function say(kind, text){ msg.className = kind; msg.textContent = text; }
+  var help = 'Sign-in needs the server. Run "node server.js" in the project folder, then open http://localhost:3000';
+  if(location.protocol === 'file:') say('err', help);
+  document.getElementById('f-signin').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var email = document.getElementById('in-email').value.trim(), password = document.getElementById('in-pass').value;
+    if(!email || !password){ say('err', 'Enter your email and password.'); return; }
+    btn.disabled = true; say('info', 'Signing you in…');
+    fetch('/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email: email, password: password }) })
+      .then(function(r){ if(r.ok){ location.replace('/' + location.hash); return; }
+        return r.json().then(function(j){ btn.disabled = false; say('err', j.error); }); })
+      .catch(function(){ btn.disabled = false; say('err', help); });
+  });
+})();
+</script>
+</body>
+</html>
