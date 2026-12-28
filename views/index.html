@@ -341,35 +341,6 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 
-/* ══════════ WHAT'S NEW ══════════ */
-.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(8,18,40,.62);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
-.modal.on{opacity:1;visibility:visible}
-.mbox{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:20px;padding:26px 24px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);transform:translateY(14px);transition:transform .4s var(--ease)}
-.modal.on .mbox{transform:none}
-.mbox::after{content:"";position:absolute;top:-2px;right:-2px;width:80px;height:80px;border-top:4px solid var(--gold);border-right:4px solid var(--gold);border-top-right-radius:80px;pointer-events:none}
-.mbox .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text3)}
-.mbox h2{font-family:var(--f-display);font-weight:700;font-size:23px;letter-spacing:-.02em;margin:6px 0 6px}
-.mbox p.sub{font-size:13.5px;color:var(--text2);line-height:1.5;margin-bottom:16px}
-.mbox label{display:block;font-size:12.5px;font-weight:700;color:var(--text2);margin:12px 0 6px}
-.mbox input,.mbox select,.mbox textarea{width:100%;font:500 14px var(--f-body);color:var(--ink);background:var(--mist);border:1.5px solid var(--line-strong);border-radius:12px;padding:11px 13px}
-.mbox textarea{min-height:110px;resize:vertical;line-height:1.5}
-.mbox input:focus,.mbox select:focus,.mbox textarea:focus{outline:none;border-color:var(--navy);background:#fff}
-.mbox .row2{display:flex;gap:10px;margin-top:18px}
-.mbox .row2 button{flex:1;font:700 14px var(--f-body);border-radius:12px;padding:12px;border:0;cursor:pointer}
-.mbox .send{background:var(--navy-deep);color:#fff}
-.mbox .send:hover{background:var(--navy)}
-.mbox .send:disabled{opacity:.6;cursor:default}
-.mbox .cancel{background:var(--mist);color:var(--navy-deep)}
-.mbox .x{position:absolute;top:12px;right:14px;z-index:1;width:32px;height:32px;border-radius:50%;background:var(--mist);font-size:18px;line-height:1;color:var(--navy-deep)}
-.mbox .note{font-size:12px;color:var(--text3);margin-top:12px;line-height:1.5}
-.mbox .err{display:none;margin-top:12px;font-size:13px;color:#a12622;background:#fdecea;padding:10px 12px;border-radius:10px}
-.mbox .err.on{display:block}
-.wn-list{list-style:none;margin:4px 0 2px}
-.wn-list li{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.5;font-weight:500}
-.wn-list li:last-child{border-bottom:0}
-.wn-list li b{font-weight:800;color:var(--navy-deep)}
-.wn-list .dot{flex-shrink:0;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:7px}
-
 /* ══════════ RESPONSIVE ══════════ */
 @media (max-width:1024px){
   .quals{grid-template-columns:repeat(3,1fr)}
@@ -616,18 +587,6 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
 </button>
 <div class="toast" id="toast" role="status"></div>
 
-<!-- What's new -->
-<div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wn-h">
-  <div class="mbox">
-    <button class="x" type="button" aria-label="Close" onclick="closeWhatsNew()">×</button>
-    <div class="k" id="wn-date"></div>
-    <h2 id="wn-h">What’s new</h2>
-    <p class="sub">The pricing has been updated. Please use these from now on.</p>
-    <ul class="wn-list" id="wn-list"></ul>
-    <div class="row2"><button class="send" type="button" onclick="closeWhatsNew()">Got it</button></div>
-  </div>
-</div>
-
 <script src="courses-data.js"></script>
 <script>
 /* ── Course data is loaded from courses-data.js (created by export-courses.js) ── */
@@ -830,29 +789,6 @@ function shareCard(){
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),2000); }
 
 
-/* ── WHAT'S NEW: add the newest update at the TOP. Each id shows once per person. ── */
-const UPDATES = [
-  { id:'2026-12-19-cma', date:'19 Dec 2026', items:[
-    '<b>CMA USA (Professional Category), Hybrid:</b> Standard price is <b>AED 5,016</b> and the Session Enrolment price is <b>AED 4,000</b>.'
-  ]}
-];
-function showWhatsNew(){
-  const u = UPDATES[0]; if(!u) return;
-  let seen = null; try{ seen = localStorage.getItem('lk_whatsnew'); }catch(e){}
-  if(seen === u.id) return;
-  $('wn-date').textContent = 'Updated ' + u.date;
-  $('wn-list').innerHTML = u.items.map(t=>`<li><span class="dot"></span><span>${t}</span></li>`).join('');
-  setTimeout(()=>$('wn').classList.add('on'), 900);
-}
-function closeWhatsNew(){
-  const u = UPDATES[0]; try{ if(u) localStorage.setItem('lk_whatsnew', u.id); }catch(e){}
-  closeModal('wn');
-}
-
-function closeModal(id){ $(id).classList.remove('on'); }
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('wn').classList.contains('on')) closeWhatsNew(); } }, true);
-$('wn').addEventListener('click', e=>{ if(e.target.id==='wn') closeWhatsNew(); });
-
 /* ── BOOT ── */
 async function boot(){
   if(!window.LK_DATA){ toast('Prices are not loaded yet: courses-data.js is missing.'); return; }
@@ -870,7 +806,6 @@ async function boot(){
   s.addEventListener('click', hide);
   setTimeout(hide, 2300);
 })();
-showWhatsNew();
 </script>
 
 <script>
