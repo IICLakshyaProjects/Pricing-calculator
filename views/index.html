@@ -341,11 +341,7 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 
-/* ══════════ SUGGEST AN EDIT + WHAT'S NEW ══════════ */
-.btn.suggest{color:#fff;border:1px solid rgba(245,200,66,.55);background:rgba(212,168,48,.12)}
-.btn.suggest:hover{background:rgba(212,168,48,.24)}
-.foot-suggest{font:600 12px var(--f-body);color:var(--gold-lt);border:1px solid rgba(245,200,66,.35);padding:7px 13px;border-radius:99px;transition:background .25s}
-.foot-suggest:hover{background:rgba(212,168,48,.12)}
+/* ══════════ WHAT'S NEW ══════════ */
 .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(8,18,40,.62);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .modal.on{opacity:1;visibility:visible}
 .mbox{position:relative;width:min(480px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;color:var(--ink);border-radius:20px;padding:26px 24px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.55);transform:translateY(14px);transition:transform .4s var(--ease)}
@@ -610,7 +606,6 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
         <img class="logo" src="logo.png" alt="IIC Lakshya">
         <small>© 2026 IIC Lakshya · All rights reserved · Unauthorised copying prohibited</small>
-        <button class="foot-suggest" type="button" onclick="openSuggest(null)">✏️ Suggest an edit</button>
       </div>
     </div>
   </footer>
@@ -620,33 +615,6 @@ html[data-dir="back"]::view-transition-new(root){animation-name:vtInBack}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path></svg>
 </button>
 <div class="toast" id="toast" role="status"></div>
-
-<!-- Suggest an edit -->
-<div class="modal" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-h">
-  <form class="mbox" id="sg-form" novalidate="">
-    <button class="x" type="button" aria-label="Close" onclick="closeModal('sg')">×</button>
-    <div class="k">Team feedback</div>
-    <h2 id="sg-h">Suggest an edit</h2>
-    <p class="sub">Spotted a wrong price, or want a feature or course added? Send it here. Nothing on the site changes until it has been reviewed.</p>
-    <label for="sg-course">Course</label>
-    <select id="sg-course"></select>
-    <label for="sg-type">What kind of change?</label>
-    <select id="sg-type">
-      <option>Price change</option>
-      <option>Add or remove a feature / inclusion</option>
-      <option>Board exam fee correction</option>
-      <option>New course</option>
-      <option>Something else</option>
-    </select>
-    <label for="sg-details">Details</label>
-    <textarea id="sg-details" placeholder="e.g. Session price should be AED 3,800 from January"></textarea>
-    <label for="sg-name">Your name</label>
-    <input id="sg-name" autocomplete="name" placeholder="Your name">
-    <div class="err" id="sg-err"></div>
-    <div class="row2"><button class="cancel" type="button" onclick="closeModal('sg')">Cancel</button><button class="send" type="submit" id="sg-send">Send suggestion</button></div>
-    <div class="note" id="sg-who"></div>
-  </form>
-</div>
 
 <!-- What's new -->
 <div class="modal" id="wn" role="dialog" aria-modal="true" aria-labelledby="wn-h">
@@ -881,41 +849,9 @@ function closeWhatsNew(){
   closeModal('wn');
 }
 
-/* ── SUGGEST AN EDIT: saved to Netlify Forms ("suggest-edit") and emailed to the owner ── */
-function signedIn(){ try{ return (window.netlifyIdentity && netlifyIdentity.currentUser()) || null; }catch(e){ return null; } }
-function openSuggest(course){
-  const sel = $('sg-course');
-  if(!sel.options.length){
-    sel.innerHTML = '<option value="General (not about one course)">General (not about one course)</option>' +
-      COURSES.map(c=>{ const v = c.title+' – '+c.mode; return `<option value="${esc(v)}">${esc(v)}</option>`; }).join('');
-  }
-  sel.value = course ? course.title+' – '+course.mode : 'General (not about one course)';
-  const u = signedIn(), meta = (u && u.user_metadata) || {};
-  if(!$('sg-name').value && meta.full_name) $('sg-name').value = meta.full_name;
-  $('sg-who').textContent = u ? 'Sent as ' + u.email : '';
-  $('sg-err').classList.remove('on');
-  $('sg').classList.add('on');
-  setTimeout(()=>$('sg-details').focus(), 200);
-}
 function closeModal(id){ $(id).classList.remove('on'); }
-$('sg-form').addEventListener('submit', async e=>{
-  e.preventDefault();
-  const details = $('sg-details').value.trim(), err = $('sg-err');
-  if(!details){ err.textContent = 'Please write what should change.'; err.classList.add('on'); $('sg-details').focus(); return; }
-  const u = signedIn(), btn = $('sg-send');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  try{
-    const r = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body: new URLSearchParams({ 'form-name':'suggest-edit', name:$('sg-name').value.trim(), email:(u&&u.email)||'',
-        course:$('sg-course').value, type:$('sg-type').value, details, page:location.href, time:new Date().toISOString() }).toString() });
-    if(!r.ok) throw new Error(r.status);
-    closeModal('sg'); $('sg-details').value = ''; toast('Thanks! Your suggestion was sent.');
-  }catch(x){
-    err.textContent = 'Could not send right now. Please check your connection and try again.'; err.classList.add('on');
-  }finally{ btn.disabled = false; btn.textContent = 'Send suggestion'; }
-});
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('sg').classList.contains('on')) closeModal('sg'); if($('wn').classList.contains('on')) closeWhatsNew(); } }, true);
-['sg','wn'].forEach(id=>$(id).addEventListener('click', e=>{ if(e.target.id===id){ id==='wn' ? closeWhatsNew() : closeModal(id); } }));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('wn').classList.contains('on')) closeWhatsNew(); } }, true);
+$('wn').addEventListener('click', e=>{ if(e.target.id==='wn') closeWhatsNew(); });
 
 /* ── BOOT ── */
 async function boot(){
